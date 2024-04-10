@@ -212,11 +212,8 @@ end
 | Function | Description | Parameters | Return |
 | -------- | ----------- | ---------- | ------ |
 | print | Prints to the console. | data:Dynamic | Void |
-| flashCamera | Flashes the game camera. | camera:String = "", color:String = "#FFFFFF", time:Float = 1, force:Bool = false | Void |
 | triggerEvent | Triggers and event. | event_name:String, argument_1:Dynamic, argument_2:Dynamic | Void |
 | addCharacterToMap | Adds a `character` to `m` map. Useful for inserting other group characters midsong | m:String, character:String | Void |
-| setCamera | Adds a object `id` to a `camera` (game or hud) | id:String, camera:String = "" | Void |
-| setObjectCamera (Deprecated :warning: use setCamera() instead!) | Adds a object `id` to a `camera` (game or hud) | id:String, camera:String = "" | Void |
 | pressed | Checks for a [key](https://api.haxeflixel.com/flixel/input/keyboard/FlxKey.html#A) held | key:String = "SPACE" | Void |
 | justReleased | Checks for a [key](https://api.haxeflixel.com/flixel/input/keyboard/FlxKey.html#A) released | key:String = "SPACE" | Void |
 | justPressed | Checks for a [key](https://api.haxeflixel.com/flixel/input/keyboard/FlxKey.html#A) pressed | key:String = "SPACE" | Void |
@@ -272,3 +269,24 @@ end
 | getMinHealth | Gets the minimum health | | Float |
 | getMaxHealth | Gets the maximum health | | Float |
 | changeHealthRange | Changes the maximum and minimum health | minHealth:Float, maxHealth:Float | Void |
+| setCamera | Adds a object `id` to a `camera` (game or hud) | id:String, camera:String = "" | Void |
+| setObjectCamera (Deprecated :warning: use setCamera() instead!) | Adds a object `id` to a `camera` (game or hud) | id:String, camera:String = "" | Void |
+| setObjectCameras | Sets an object to a list of cameras split by ',' | id:String, camStr:String | Void |
+| setNoteCameras | Sets all notes and strums to a list of cameras split by ',' | camStr:String | Void |
+| flashCamera | Flashes a camera. | camera:String = "", color:String = "#FFFFFF", time:Float = 1, force:Bool = false | Void |
+| makeCamera | Makes a new camera | camStr:String | Void |
+| getCameraScrollX | Gets the X scroll factor of a camera | camStr:String | Float |
+| getCameraScrollY | Gets the Y scroll factor of a camera | camStr:String | Float |
+| setCamPosition | Sets camera follow position for the game camera | x:Int, y:Int| Void |
+| getCameraX | Gets the camera follow position for the game camera on the X axis | | Float |
+| getCameraY | Gets the camera follow position for the game camera on the Y axis | | Float |
+| getCamZoom | Gets the game camera zoom | | Float |
+| setCamZoom | Sets the game camera zoom | zoomAmount:Float | Void |
+| setHudAngle | Sets the angle of the HUD | angle:Float | Void |
+| setHudPosition | Sets the position of the HUD | x:Int, y:Int | Void |
+| getHudX | Gets the X position of the HUD | | Float |
+| getHudY | Gets the Y position of the HUD | | Float |
+| getHudZoom | Gets the hud camera zoom | | Float |
+| setHudZoom | Sets the hud camera zoom | zoomAmount:Float | Void |
+| setStrumlineX | Sets the strum lime X position | x:Float, ?dontMove:Bool = false | Void |
+| setStrumlineY | Sets the strum lime Y position | y:Float, ?dontMove:Bool = false | Void |
