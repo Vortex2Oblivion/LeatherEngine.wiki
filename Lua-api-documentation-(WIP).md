@@ -290,3 +290,15 @@ end
 | setHudZoom | Sets the hud camera zoom | zoomAmount:Float | Void |
 | setStrumlineX | Sets the strum lime X position | x:Float, ?dontMove:Bool = false | Void |
 | setStrumlineY | Sets the strum lime Y position | y:Float, ?dontMove:Bool = false | Void |
+| makeNoteCopy | Makes a copy of a note sprite | id:String, noteIdx:Int | Void |
+| getUnspawnNotes | Returns the length of the notes waiting to be spawned into the game | | Int |
+| getUnspawnedNoteNoteType | Returns the note type of an unspawned note | id:Int | String |
+| getUnspawnedNoteStrumtime | Returns the strum time of an unspawned note | id:Int | Float |
+| getUnspawnedNoteMustPress | Returns if an unspawned note is on the player's or opponent's side | id:Int | Bool |
+| getUnspawnedNoteSustainNote | Returns if an unspawned note is a sustain note | id:Int | Bool |
+| getUnspawnedNoteNoteData | Returns an unspawned note's lane | id:Int | Int |
+| getUnspawnedNoteScaleX | Returns an unspawned note's scale on the X axis | id:Int | Float |
+| getUnspawnedNoteScaleY | Returns an unspawned note's scale on the Y axis | id:Int | Float |
+| setUnspawnedNoteXOffset | Returns an unspawned note's offset on the X axis | id:Int | Float |
+| setUnspawnedNoteYOffset | Returns an unspawned note's offset on the Y axis | id:Int | Float |
+| setUnspawnedNoteAngle | Returns an unspawned note's angle | id:Int | Float |
