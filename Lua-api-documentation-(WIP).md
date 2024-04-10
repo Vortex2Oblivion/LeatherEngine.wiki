@@ -1,0 +1,246 @@
+# Lua API Documentation
+
+## Basic Types
+
+| Name | Description |
+| ---- | ----------- |
+| Int | Any whole number. |
+| Float | Any number. |
+| Bool | `true` or `false`. |
+| String | Text |
+| Void | No return value. |
+| Dynamic | Any type. |
+
+## Examples
+
+```lua
+function start(song)
+    set('scoreTxt.alpha', 0.5)
+end
+```
+> Sets score text to half transparent
+
+```lua
+function start(song)
+    tween('boyfriend', { x = get('boyfriend.x') + 300 }, 1, 'cubeInOut', 3, function()
+        tween('boyfriend', { x = get('boyfriend.x') - 300 }, 1, 'cubeInOut')
+    end)
+end
+```
+> Smoothly moves boyfriend 300 pixels to the right after waiting 3 seconds, and then back to left 300 pixels.
+
+```lua
+function start(song)
+    newText('yourMom', 'i am a little goofy', 0, 0, 16)
+    set('yourMom.borderColor', color(0, 0, 0))
+    set('yourMom.borderStyle', "OUTLINE")
+    setObjectCamera('yourMom', 'hud')
+    add('yourMom')
+
+    tween("yourMom", { x = 640, y = 360 }, 2, "linear", 0, function()
+        tween("yourMom", { x = 0, y = FlxG.height - 18 }, 2, "linear")
+    end)
+
+    loadScript("test-script")
+
+    print(exists('yourMom'))
+end
+```
+> Creates and moves a text label across the screen with tweens (also loads another script named 'test-script' and prints whether or not the `yourMom` sprite exists)
+
+```lua
+-- when the stage lua is created
+function create(stage)
+	print(stage .. ' is our stage!')
+
+	-- make our sprites B)
+	makeStageSprite('stageback', 'stageback', -600, -200, 1)
+	setActorScroll(0.9, 0.9, 'stageback')
+
+	makeStageSprite('stagefront', 'stagefront', -650, 600, 1.1)
+	setActorScroll(0.9, 0.9, 'stagefront')
+
+	makeStageSprite('stagecurtains', 'stagecurtains', -500, -300, 0.9)
+	setActorScroll(1.3, 1.3, 'stagecurtains')
+
+	-- set extra properties like camera zoom (can be done in json still but frick you)
+	set('stage.camZoom', 0.9)
+end
+
+-- same as start function in a regular modchart
+function start(stage)
+	
+end
+
+-- called each frame with elapsed being the seconds between the last frame
+function update(elapsed)
+
+end
+
+-- every time a beat hit is called on the song this happens
+function beatHit(curBeat)
+
+end
+
+-- any other functions from regular modcharts can also be put here :DDD
+```
+> Template Stage Lua
+
+## Global Variables
+
+### Song Information
+
+| Variable | Description | Type |
+| -------- | ----------- | ---- |
+| songLower | The current song as lower case. | String |
+| difficulty | The current difficulty. | String |
+| difficulty (Legacy pre 0.4.1) | The current difficulty from 0 to 2 | Int |
+| bpm / songBpm | Current BPM (Beats per minute) | Float |
+| keyCount | Opponent's key count currently (equal to `playerKeyCount` unless specifically specified). | Int |
+| playerKeyCount | Player's key count currently. | Int |
+| scrollspeed | The current scroll speed. | Float |
+| fpsCap | FPS Cap setting value. | Int |
+| opponentPlay | Playing as the opponent? | Bool |
+| bot | Botplay setting value. | Bool |
+| noDeath | No Death setting value. | Bool |
+| downscrollBool | Downscroll setting value. | Bool |
+| downscroll (Deprecated :warning:) | Downscroll setting value (0 or 1). | Int |
+| middlescroll | Middlescroll setting value. | Bool |
+| flashingLights / flashing | Flashing Lights setting value. | Bool |
+| distractions (Not Implemented :x:) | Distractions setting value (always `true`). | Bool |
+| animatedBackgrounds | Animated Backgrounds setting value. | Bool |
+| cameraZooms | Camera Zooms setting value. | Bool |
+| shaders | Shaders are enabled for user? | Bool |
+| charsAndBGs | Characters and BGs are rendered for user? | Bool |
+| curBeat | The current 'beat' (4th note) of the song. | Int |
+| curStep | The current 'step' (16th note) of the song. | Int |
+| crochet | Time between each 'beat' (4 note) of the song in milliseconds. | Float |
+| stepCrochet | Time between each 'step' (16th note) of the song in milliseconds. | Float |
+| safeZoneOffset | Safe frames in milliseconds. | Float |
+| hudZoom | Zoom of the HUD (defaults to 1). | Float |
+| cameraZoom | Zoom of the camera (defaults to 1.05). | Float |
+| cameraAngle | Angle of the camera (defaults to 0). | Float |
+| camHudAngle | Angle of the HUD (defaults to 0). | Float |
+| followXOffset | Offset of camera follow on the X axis. | Float |
+| followYOffset | Offset of camera follow on the Y axis. | Float |
+| showOnlyStrums | If true, all hud elements besides strums and notes will be shown (defaults to false). | Bool |
+| strumLine1Visible | If false, the left strum line will be hidden (defaults to true). | Bool |
+| strumLine2Visible | If false, the right strum line will be hidden (defaults to true). | Bool |
+| screenWidth | The width of the main desktop monitor. | Int |
+| screenHeight | The height of the main desktop monitor. | Int |
+| windowWidth | The width of the game window. | Int |
+| windowHeight | The height of the game window. | Int |
+| hudWidth | The width of the HUD. | Int |
+| hudHeight | The height of the HUD. | Int |
+| mustHit | Camera is pointing at dad when false, boyfriend when true. | Bool |
+| strumLineX | The X position of the strum line. | Int |
+| strumLineY | The Y position of the strum line. | Int |
+| characterPlayingAs | The character playing as. | Int |
+| inReplay | In a replay? | Bool |
+| player1 | Character name of player one. | String |
+| player2 | Character name of player two. | String |
+| curStage | Name of the current stage. | String |
+| mobile | Running on a mobile device? | Bool |
+| curMod | The current selected mod. | String |
+| developer | Is developer mode enabled? | Bool |
+| version | Engine version | String |
+
+### Misc
+
+- FlxColor
+    - Has each static property from the [haxeflixel class itself](https://api.haxeflixel.com/flixel/util/FlxColor.html) as a property you can access (no functions).
+
+- FlxG
+    - Has 3 properties, width, height, and elapsed, these are all equal to the respective values in [flixel.FlxG](https://api.haxeflixel.com/flixel/FlxG.html)
+
+- FlxMath
+    - Has 6 properties, EPSILON, MAX_VALUE_FLOAT, MAX_VALUE_INT, MIN_VALUE_FLOAT, MIN_VALUE_INT and SQUARE_ROOT_OF_TWO, these are all equal to the respective values in [flixel.math.FlxMath](https://api.haxeflixel.com/flixel/math/FlxMath.html)
+
+- Math
+    - Has 4 properties, NEGATIVE_INFINITY, NaN, PI, and POSITIVE_INFINITY, these are all equal to the respective values in [Math](https://api.haxe.org/Math.html)
+
+
+- Conductor
+    - Has all static properties from [game.Conductor](https://github.com/Leather128/LeatherEngine/blob/main/source/game/Conductor.hx).
+
+- SONG
+    - Equivalent to [states.PlayState.SONG](https://github.com/Leather128/LeatherEngine/blob/main/source/states/PlayState.hx#L92).
+
+- leatherEngine
+    - Has 4 properties, "version", "cwd", "systemName" and "path".
+- lua
+    - Has 2 properties, "version", and "versionJIT", these are string versions of the current Lua version and LuaJIT version respectively.
+
+
+## Global Functions
+| Function | Parameters | Description | Execute on | Stage Arguments |
+| -------- | ---------- | ----------- | ---------- | --------------- |
+| onCreate() / createLua() / new() |  | Called when lua is setup | BOTH |
+| create() | song:String | Called before other code in PlayState | MODCHART |
+| create() | stage:String | Called before other code in PlayState | STAGE |
+| createStage() | | Called when stage is created | BOTH |
+| createPost() | | Called when after other code in PlayState | BOTH |
+| update() | elapsed:Float | Called every frame | BOTH | |
+| updatePost() | elapsed:Float | Called every frame after other code | BOTH | |
+| beatHit() | beat:Int | Called every beat | BOTH | |
+| stepHit() | step:Int | Called every step | BOTH | |
+| generateStaticArrows() | | Called when static arrows are generated | BOTH |
+| start() | song:String | Called before countdown starts | BOTH | stage:String
+| startCountdown() | count:Int | Called when countdown ticks | BOTH | |
+| startSong() / songStart() | | Called when song starts | BOTH | |
+| endSong() | | Called when song ends | BOTH | |
+| turnChange() | character:String | Called when turn changed | BOTH | |
+| playerOneTurn() | | Called when turn changed | BOTH | |
+| playerTwoTurn() | | Called when turn changed | BOTH | |
+| onDeath() | songPos:Float | Called when player dies | BOTH | |
+| playerOneSing() | data:Int, songPosition:Float, type:String, strumTime:Float, character:Int | Called when player hits a note | BOTH | |
+| playerOneSingHeld() | data:Int, songPosition:Float, type:String, strumTime:Float, character:Int | Called when player hits a sustain note | BOTH | |
+| playerOneSingExtra() | data:Int, songPosition:Float, type:String, strumTime:Float, character:Int | Called when opponent extra character hits a note | BOTH | |
+| playerOneMiss() | data:Int, songPosition:Float, type:String, strumTime:Float, character:Int | Called when player misses a note | BOTH | |
+| playerTwoSing() | data:Int, songPosition:Float, type:String, strumTime:Float, character:Int | Called when opponent hits a note | BOTH | |
+| playerTwoSingHeld() | data:Int, songPosition:Float, type:String, strumTime:Float, character:Int | Called when opponent hits a sustain note | BOTH | |
+| playerTwoSingExtra() | data:Int, songPosition:Float, type:String, strumTime:Float, character:Int | Called when opponent extra character hits a note | BOTH | |
+| popUpScore() | rating:String, combo:Int | Called when ratings and combo pop up | BOTH |
+| keyPressed() | key:Int | Called when a key is pressed | BOTH |
+| keyReleased() | key:Int | Called when a key is released | BOTH |
+| onEvent() | name:String, position:Float, argument1:String, argument2:String | Called when an event is called | BOTH |
+| onEventLoaded() | name:String, position:Float, argument1:String, argument2:String | Called when an event is loaded | BOTH |
+
+
+## Callback Functions
+
+| Function | Description | Parameters | Return |
+| -------- | ----------- | ---------- | ------ |
+| print | Prints to the console. | data:Dynamic | Void |
+| flashCamera | Flashes the game camera. | camera:String = "", color:String = "#FFFFFF", time:Float = 1, force:Bool = false | Void |
+| triggerEvent | Triggers and event. | event_name:String, argument_1:Dynamic, argument_2:Dynamic | Void |
+| addCharacterToMap | Adds a `character` to `m` map. Useful for inserting other group characters midsong | m:String, character:String | Void |
+| setCamera | Adds a object `id` to a `camera` (game or hud) | id:String, camera:String = "" | Void |
+| setObjectCamera (Deprecated :warning: use setCamera() instead!) | Adds a object `id` to a `camera` (game or hud) | id:String, camera:String = "" | Void |
+| pressed | Checks for a [key](https://api.haxeflixel.com/flixel/input/keyboard/FlxKey.html#A) held | key:String = "SPACE" | Void |
+| justReleased | Checks for a [key](https://api.haxeflixel.com/flixel/input/keyboard/FlxKey.html#A) released | key:String = "SPACE" | Void |
+| justPressed | Checks for a [key](https://api.haxeflixel.com/flixel/input/keyboard/FlxKey.html#A) pressed | key:String = "SPACE" | Void |
+| setGraphicSize | Sets the width and height for an object | id:String, width:Int = 0, height:Int = 0 | Void |
+| updateHitbox | Updates the hitbox for an object, be sure to call after scaling an object | id:String | Void |
+| setBlendMode | Sets the [blend mode](https://api.openfl.org/openfl/display/BlendMode.html) for an object | id:String, blend:String = '' | Void |
+| getSingDirectionID | Sets the sing direction from an integer | id:Int | Void |
+| makeGraphic | Makes a graphic from a color hex | id:String, width:Int, height:Int, color:String | Void |
+| makeGraphicRGB | Makes a graphic from a color rgb | id:String, width:Int, height:Int, color:String | Void |
+| exists | Checks for a sprite existing | id:String | Bool |
+| color | Returns a hex color from rgba | r:Int, g:Int, b:Int, a:Int = 255 | Int |
+| colorString | Returns a hex color from string | color:String | Int |
+| colorRGB | Returns a hex color from rgb | r:Int, g:Int, b:Int | Int | | Returns a hex color from string | color:String | Int |
+| colorRGBA (Deprecated :warning: use color() instead!) | Returns a hex color from rgba | r:Int, g:Int, b:Int, a:Int = 255 | Int |
+| rgbToHsv | Returns hsv from rgb | r:Int, g:Int, b:Int | Array<Int> |
+| dominantColor | Returns the dominant color of a sprite | id:String | Int |
+| center | Centers an actor | id:String, ?direction:String = "xy" | Void |
+| screenCenter (Deprecated :warning: use center() instead!) | Centers an actor | id:String, ?direction:String = "xy" | Void |
+| actorScreenCenter (Deprecated :warning: use center() instead!) | Centers an actor | id:String | Void |
+| add | Adds an object to PlayState | id:String | Void |
+| remove | Removes an object from PlayState | id:String, splice:Bool = true | Void |
+| kill | Kills an object in PlayState | id:String | Void |
+| destroy | Destorys an object in PlayState | id:String | Void |
+| insert | Insers an object in PlayState in a specific order | id:String, position:Int | Void |
+| addStage | Adds an object to the stage | id:String | Void |
+| removeStage | Removes an object from the stage | id:String, splice:Bool = true | Void |
+| insertStage | Insers an object in the current stage in a specific order | id:String, position:Int | Void |
