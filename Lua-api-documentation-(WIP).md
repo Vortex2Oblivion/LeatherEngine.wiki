@@ -226,21 +226,49 @@ end
 | getSingDirectionID | Sets the sing direction from an integer | id:Int | Void |
 | makeGraphic | Makes a graphic from a color hex | id:String, width:Int, height:Int, color:String | Void |
 | makeGraphicRGB | Makes a graphic from a color rgb | id:String, width:Int, height:Int, color:String | Void |
-| exists | Checks for a sprite existing | id:String | Bool |
 | color | Returns a hex color from rgba | r:Int, g:Int, b:Int, a:Int = 255 | Int |
 | colorString | Returns a hex color from string | color:String | Int |
 | colorRGB | Returns a hex color from rgb | r:Int, g:Int, b:Int | Int | | Returns a hex color from string | color:String | Int |
 | colorRGBA (Deprecated :warning: use color() instead!) | Returns a hex color from rgba | r:Int, g:Int, b:Int, a:Int = 255 | Int |
 | rgbToHsv | Returns hsv from rgb | r:Int, g:Int, b:Int | Array<Int> |
 | dominantColor | Returns the dominant color of a sprite | id:String | Int |
+| dominantColorFrame | Returns the dominant color of a sprite's current frame | id:String | Int |
 | center | Centers an actor | id:String, ?direction:String = "xy" | Void |
 | screenCenter (Deprecated :warning: use center() instead!) | Centers an actor | id:String, ?direction:String = "xy" | Void |
 | actorScreenCenter (Deprecated :warning: use center() instead!) | Centers an actor | id:String | Void |
 | add | Adds an object to PlayState | id:String | Void |
 | remove | Removes an object from PlayState | id:String, splice:Bool = true | Void |
 | kill | Kills an object in PlayState | id:String | Void |
-| destroy | Destorys an object in PlayState | id:String | Void |
-| insert | Insers an object in PlayState in a specific order | id:String, position:Int | Void |
+| destroy | Destroys an object in PlayState | id:String | Void |
+| destroySprite (Deprecated :warning: use destroy() instead!)| Destroys an object in PlayState | id:String | Void |
+| insert | Inserts an object in PlayState in a specific order | id:String, position:Int | Void |
 | addStage | Adds an object to the stage | id:String | Void |
 | removeStage | Removes an object from the stage | id:String, splice:Bool = true | Void |
-| insertStage | Insers an object in the current stage in a specific order | id:String, position:Int | Void |
+| insertStage | Inserts an object in the current stage in a specific order | id:String, position:Int | Void |
+| makeSprite | Makes a new sprite | id:String, filename:String, x:Float, y:Float, size:Float = 1, ?sizeY:Float = null | Void |
+| makeAnimatedSprite | Makes a new animated sprite | id:String, filename:String, x:Float, y:Float, size:Float = 1, ?sizeY:Float = null | Void |
+| makeDancingSprite | Makes a new dancing sprite | id:String, filename:String, x:Float, y:Float, size:Float = 1, ?oneDanceAnimation:Bool, ?antialiasing:Bool, ?sizeY:Float = null | Void |
+| makeSpriteCopy | Makes a copy of an already existing sprite | id:String, targetID:String | Void |
+| newSprite | Makes a new sprite without adding it | id:String, filename:String, x:Float, y:Float, size:Float = 1, ?sizeY:Float = null | Void |
+| newAnimatedSprite | Makes a new animated sprite without adding it | id:String, filename:String, x:Float, y:Float, size:Float = 1, ?sizeY:Float = null | Void |
+| newDancingSprite | Makes a new dancing sprite without adding it | id:String, filename:String, x:Float, y:Float, size:Float = 1, ?oneDanceAnimation:Bool, ?antialiasing:Bool, ?sizeY:Float = null | Void |
+| newSpriteCopy | Makes a copy of an already existing sprite without adding it | id:String, targetID:String | Void |
+| makeStageSprite | Makes a sprite from the stage's folder | id:String, width:Int, height:Int, color:String | Void |
+| makeStageAnimatedSprite | Makes an animated sprite from the stage's folder | id:String, width:Int, height:Int, color:String | Void |
+| makeStageDancingSprite | Makes a dancing sprite from the stage's folder | id:String, filename:String, x:Float, y:Float, size:Float = 1, ?oneDanceAnimation:Bool, ?antialiasing:Bool, ?sizeY:Float = null | Void |
+| exists | Checks for a sprite existing | id:String | Bool |
+| makeText | Makes a new text | id:String, text:String, x:Float, y:Float, size:Int = 32, font:String = "vcr.ttf", fieldWidth:Float = 0 | Void |
+| newText | Makes a new text without adding it | id:String, text:String, x:Float, y:Float, size:Int = 32, font:String = "vcr.ttf", fieldWidth:Float = 0 | Void |
+| setActorText | Sets the text of a text object | id:String, text:String | Void |
+| setActorFont | Sets the font of a text object | id:String, font:String | Void |
+| setActorOutlineColor | Sets the color of a text object | id:String, color:String | Void |
+| setActorAlignment | Sets the alignment of a text object | id:String, color:String | Void |
+| addActorTrail | Adds a trail to an actor | id:String, length:Int = 10, delay:Int = 3, alpha:Float = 0.4, diff:Float = 0.05 | Void |
+| removeActorTrail | Removes a trail from an actor | id:String | Void |
+| getIsColliding | Checks if 2 sprites are colliding | sprite1Name:String, sprite2Name:String | Bool |
+| setActorLayer | Sets the layer of an actor | id:String, layer:Int | Void |
+| getActorLayer | Gets the layer of an actor | id:String | Int |
+| getHealth | Gets the heath of the player (0 - 2) | | Float |
+| getMinHealth | Gets the minimum health | | Float |
+| getMaxHealth | Gets the maximum health | | Float |
+| changeHealthRange | Changes the maximum and minimum health | minHealth:Float, maxHealth:Float | Void |
