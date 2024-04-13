@@ -292,13 +292,47 @@ end
 | setStrumlineY | Sets the strum lime Y position | y:Float, ?dontMove:Bool = false | Void |
 | makeNoteCopy | Makes a copy of a note sprite | id:String, noteIdx:Int | Void |
 | getUnspawnNotes | Returns the length of the notes waiting to be spawned into the game | | Int |
-| getUnspawnedNoteNoteType | Returns the note type of an unspawned note | id:Int | String |
+| getUnspawnedNoteNoteType (Deprecated :warning: use getUnspawnedNoteArrowType() instead!) | Returns the note type of an unspawned note | id:Int | String |
+| getUnspawnedNoteArrowType | Returns the note type of an unspawned note | id:Int | String |
 | getUnspawnedNoteStrumtime | Returns the strum time of an unspawned note | id:Int | Float |
 | getUnspawnedNoteMustPress | Returns if an unspawned note is on the player's or opponent's side | id:Int | Bool |
 | getUnspawnedNoteSustainNote | Returns if an unspawned note is a sustain note | id:Int | Bool |
-| getUnspawnedNoteNoteData | Returns an unspawned note's lane | id:Int | Int |
+| getUnspawnedNoteNoteData (Deprecated :warning: use getUnspawnedNoteData() instead!) | Returns an unspawned note's lane | id:Int | Int |
+| getUnspawnedNoteData | Returns an unspawned note's lane | id:Int | Int |
 | getUnspawnedNoteScaleX | Returns an unspawned note's scale on the X axis | id:Int | Float |
 | getUnspawnedNoteScaleY | Returns an unspawned note's scale on the Y axis | id:Int | Float |
+| getUnspawnedNoteSingAnimPrefix | Returns an unspawned note's sing animation prefix (defaults to 'sing') | id:Int | String |
 | setUnspawnedNoteXOffset | Returns an unspawned note's offset on the X axis | id:Int | Float |
 | setUnspawnedNoteYOffset | Returns an unspawned note's offset on the Y axis | id:Int | Float |
 | setUnspawnedNoteAngle | Returns an unspawned note's angle | id:Int | Float |
+| setUnspawnedNoteSingAnimPrefix | Sets an unspawned note's sing animation prefix | id:Int, prefix:String | String |
+| getRenderedNotes | Returns the length of the notes rendered in game | | Int |
+| isSustain | Is a note a sustain note? | id:Int | Bool |
+| isParentSustain | Is a note a parent sustain note? | id:Int | Bool |
+| anyNotes | Is the notes length not 0? | | Bool |
+| getRenderedNoteX | Returns the X position of a rendered note | id:Int | Int |
+| getRenderedNoteY | Returns the Y position of a rendered note | id:Int | Int |
+| getRenderedNoteType (Deprecated :warning: use getRenderedNoteData() instead!) | Returns an rendered note's lane | id:Int | Int |
+| getRenderedNoteData | Returns an rendered note's lane | id:Int | Int |
+| getRenderedNoteArrowType | Returns an rendered note's arrow type | id:Int | String |
+| getRenderedNoteParentX | Returns an rendered note's parent note X | id:Int | Float |
+| getRenderedNoteParentY | Returns an rendered note's parent note Y | id:Int | Float |
+| getRenderedNoteHit | Returns if a rendered note is on the player or opponent's side | id:Int | Bool |
+| getRenderedNoteCalcX | i have no idea | id:Int | Float |
+| getRenderedNoteStrumtime | Returns the strum time of a rendered note | id:Int | Float |
+| getRenderedNoteScaleX | Returns the X scale of a rendered note | id:Int | Float |
+| getRenderedNoteScaleY | Returns the Y scale of a rendered note | id:Int | Float |
+| isRenderedNoteSustainEnd | Checks if the rendered note is a sustain end | id:Int | Bool |
+| getRenderedNoteSustainScaleY | Gets the scale of a sustain on the Y axis | id:Int | Float |
+| getRenderedNoteOffsetX | Gets the offset of a rendered note on the X axis | id:Int | Float |
+| getRenderedNoteOffsetY | Gets the offset of a rendered note on the Y axis | id:Int | Float |
+| getRenderedNoteWidth | Gets the width of a rendered note | id:Int | Float |
+| getRenderedNoteHeight | Gets the height of a rendered note | id:Int | Float |
+| getRenderedNotePrevNoteStrumtime | Gets the strum time of a rendered note's parent | id:Int | Float |
+| setRenderedNotePos | Sets the X and Y positions of a rendered note | x:Float, y:Float, id:Int | Void |
+| setRenderedNoteAlpha | Sets the alpha of a rendered note | alpha:Float, id:Int | Void |
+| setRenderedNoteScale | Sets the scale of a rendered note | scale:Float, id:Int | Void |
+| setRenderedNoteScaleX | Sets the scale of a rendered note on the X axis | scaleX:Float, id:Int | Void |
+| setRenderedNoteScaleY | Sets the scale of a rendered note on the Y axis | scaleY:Float, id:Int | Void |
+| setRenderedNoteScaleXY | Sets the scale of a rendered note on the X and Y axis | scaleX:Float, scaleY:Float, id:Int | Void |
+| setRenderedNoteAngle | Sets the angle of a rendered note | angle:Float, id:Int | Void |
