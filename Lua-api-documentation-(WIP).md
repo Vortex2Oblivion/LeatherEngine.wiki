@@ -336,3 +336,26 @@ end
 | setRenderedNoteScaleY | Sets the scale of a rendered note on the Y axis | scaleY:Float, id:Int | Void |
 | setRenderedNoteScaleXY | Sets the scale of a rendered note on the X and Y axis | scaleX:Float, scaleY:Float, id:Int | Void |
 | setRenderedNoteAngle | Sets the angle of a rendered note | angle:Float, id:Int | Void |
+| setRenderedNoteSkewX | Sets the skew of a rendered note on the X axis | skew:Float, id:Int | Void |
+| setRenderedNoteSkewY | Sets the skew of a rendered note on the Y axis | skew:Float, id:Int | Void |
+| setActorX (Deprecated :warning: use set() instead!) | Sets the X position of an actor | x:Float, id:String | Void |
+| setActorAccelerationX (Deprecated :warning: use set() instead!) | Sets the X acceleration of an actor | x:Float, id:String | Void |
+| setActorDragX (Deprecated :warning: use set() instead!) | Sets the X drag of an actor | x:Float, id:String | Void |
+| setActorVelocityX (Deprecated :warning: use set() instead!) | Sets the X velocity of an actor | x:Float, id:String | Void |
+| setActorOriginX (Deprecated :warning: use set() instead!) | Sets the X origin of an actor | x:Float, id:String | Void |
+| setActorFlipX (Deprecated :warning: use set() instead!) | Sets if an actor is flipped on the X axis | flip:Bool, id:String | Void |
+| getActorX (Deprecated :warning: use set() instead!) | Gets the X position of an actor | id:String | Float |
+| getOriginalCharX (Deprecated :warning: use set() instead!) | Gets the original X position of an actor before any changes to the position have been made. | id:String | Float |
+| setActorY (Deprecated :warning: use set() instead!) | Sets the Y position of an actor | y:Float, id:String | Void |
+| setActorAccelerationY (Deprecated :warning: use set() instead!) | Sets the Y acceleration of an actor | y:Float, id:String | Void |
+| setActorDragY (Deprecated :warning: use set() instead!) | Sets the Y drag of an actor | y:Float, id:String | Void |
+| setActorVelocityY (Deprecated :warning: use set() instead!) | Sets the Y velocity of an actor | y:Float, id:String | Void |
+| setActorOriginY (Deprecated :warning: use set() instead!) | Sets the Y origin of an actor | y:Float, id:String | Void |
+| setActorFlipY (Deprecated :warning: use set() instead!) | Sets if an actor is flipped on the Y axis | flip:Bool, id:String | Void |
+| getActorY (Deprecated :warning: use set() instead!) | Gets the Y position of an actor | id:String | Float |
+| getOriginalCharY (Deprecated :warning: use set() instead!) | Gets the original Y position of an actor before any changes to the position have been made. | id:String | Float |
+| setActorPos (Deprecated :warning: use set() instead!) | Sets the position of an actor | y:Float, y:Float, id:String | Void |
+| setActorScroll (Deprecated :warning: use set() instead!) | Sets the scroll factor of an actor | y:Float, y:Float, id:String | Void |
+| setActorAntialiasing (Deprecated :warning: use set() instead!) | Enables or disable antialiasing of an actor | antialiasing:Bool, id:String | Void |
+| addActorAnimation | Adds an animation to an actor | id:String, prefix:String, anim:String, fps:Int = 30, looped:Bool = true | Void |
+| addActorAnimationIndices | Adds an animation to an actor with a list of indices | id:String, prefix:String, indiceString:String, anim:String, fps:Int = 30, looped:Bool = true | Void |
