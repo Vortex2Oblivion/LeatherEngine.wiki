@@ -117,4 +117,42 @@ Below is a list of all the classes that are imported for you.
 | ModchartFile | modcharting.ModchartFile | |
 
 A complete list of all the classes can be found [here](https://vortex2oblivion.github.io/LeatherEngine/)
- > Note that classes marked as `abstract` can not be used due to not existing at runtime.
+> Note that classes marked as `abstract` can not be used due to not existing at runtime.
+
+## Extending classes
+
+Although support is currently limited, a very powerful tool in hscript is the ability to extend a class. There are many times you would want to add or override functionality to an already existing class that you simply would not easily be able to do with lua.
+
+Below is a simple example of a script that makes a class that extends `FlxSprite` to make it move in a circle.
+
+```hx
+class CircleSprite extends FlxSprite{
+    var iTime:Float = 0;
+    override function update(elapsed:Float):Void{
+        super.update(elapsed);
+        iTime += elapsed;
+        x = (FlxG.width / 2) + Math.sin(iTime) * 360;
+        y = (FlxG.height / 2) + Math.cos(iTime) * 360;
+    }
+}
+var game:PlayState = PlayState.instance;
+
+var sprite:CircleSprite;
+
+function createPost(){
+    sprite = new CircleSprite();
+    sprite.loadGraphic(Paths.image("icons/dad-icons")); // Uses the dad healthicon sheet as a graphic in this example.
+    sprite.scrollFactor.set(0, 0);
+    add(sprite);
+}
+```
+> Note the following limitations of custom classes:
+> - Can only extend classes in the following packages:
+>   - flixel
+>   - game
+>   - modding
+>   - states
+>   - substates
+>   - ui
+> - Functions can only be overwritten if the class you are extending has the function.<br>For example, say you wanted to override the `update` function in `FlxText`. You would be unable to do so due to `FlxText` not having an `update` function and it being located in `FlxSprite` instead; this is due to a limitation of [hscript-improved](https://github.com/CodenameCrew/hscript-improved).
+> - `flixel.graphics.frames.FlxFrame` can not be extended due to some wierd macro issues.
