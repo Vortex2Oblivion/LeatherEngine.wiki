@@ -22,6 +22,9 @@ function beatHit(beat){
 
 While this does work, it can be tedious to type out `PlayState.instance` every time you want to access an instance variable in `PlayState` so it is common to add a shortcut variable in your scripts
 
+> [!TIP]
+> All callback functions available in Lua scripting can also be used in HScript (`updatePost()` `stepHit()` `onEvent()` etc)
+
 ```hx
 var game:PlayState = PlayState.instance;
 function beatHit(beat){
