@@ -29,6 +29,10 @@ function beatHit(beat){
 }
 ```
 
+
+> [!TIP]
+> A list of all the variables in `PlayState` (the main gameplay state) can be found [here](https://vortex2oblivion.github.io/LeatherEngine/states/PlayState.html).
+
 While the `PlayState` class is used in the above examples, you will likely want to use other classes in your scripts.
 ```hx
 
@@ -63,11 +67,6 @@ Below is a list of all the classes that are imported for you.
 
 | Imported As | Class Package | Notes |
 | ----------- | ------------- | ----- |
-| Void | Void | |
-| Int | Int | |
-| Float | Float | |
-| Bool | Bool | |
-| Dynamic | Dynamic | |
 | FlxG | flixel.FlxG | |
 | FlxSprite | flixel.FlxSprite | |
 | FlxSound | flixel.sound.FlxSound | |
@@ -116,7 +115,11 @@ Below is a list of all the classes that are imported for you.
 | NotePositionData | modcharting.NotePositionData | |
 | ModchartFile | modcharting.ModchartFile | |
 
+> [!NOTE]  
+> Any function or type that is auto imported in Haxe is auto imported in HScript (`trace()` `Int` `String` etc.)
+
 A complete list of all the classes can be found [here](https://vortex2oblivion.github.io/LeatherEngine/)
+> [!NOTE]  
 > Note that classes marked as `abstract` can not be used due to not existing at runtime.
 
 ## Extending classes
@@ -146,13 +149,14 @@ function createPost(){
     add(sprite);
 }
 ```
-> Note the following limitations of custom classes:
+> [!IMPORTANT] 
+> Custom classes have the following limitations:
 > - Can only extend classes in the following packages:
->   - flixel
->   - game
->   - modding
->   - states
->   - substates
->   - ui
+>   - `flixel`
+>   - `game`
+>   - `modding`
+>   - `states`
+>   - `substates`
+>   - `ui`
 > - Functions can only be overwritten if the class you are extending has the function.<br>For example, say you wanted to override the `update` function in `FlxText`. You would be unable to do so due to `FlxText` not having an `update` function and it being located in `FlxSprite` instead; this is due to a limitation of [hscript-improved](https://github.com/CodenameCrew/hscript-improved).
-> - `flixel.graphics.frames.FlxFrame` can not be extended due to some wierd macro issues.
+> - `flixel.graphics.frames.FlxFrame` can not be extended due to some weird macro issues.
