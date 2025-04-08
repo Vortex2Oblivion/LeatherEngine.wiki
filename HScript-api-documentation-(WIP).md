@@ -80,7 +80,7 @@ Below is a list of all the classes that are imported for you.
 | FlxEase | flixel.tweens.FlxEase | |
 | FlxTweenUtil | modding.helpers.FlxTweenUtil | |
 | FlxText | flixel.text.FlxText | |
-| FlxColor | modding.helpers.FlxColorHelper | FlxColor is an abstract and cannot be used at runtime.<br>This is a wrapper class with some functions from FlxColor, such as fromRGB.<br>`Int` should be used when declaring a type.|
+| FlxColor | modding.helpers.FlxColorHelper | `FlxColor` is an `abstract` and cannot be used at runtime.<br>This is a wrapper class with some functions from `FlxColor`, such as `fromRGB()`.<br>`Int` should be used when declaring a type.|
 | Assets | openfl.utils.Assets | |
 | LimeAssets | lime.utils.Assets | |
 | Math | Math | |
