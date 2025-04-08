@@ -163,3 +163,6 @@ function createPost(){
 >   - `ui`
 > - Functions can only be overwritten if the class you are extending has the function.<br>For example, say you wanted to override the `update` function in `FlxText`. You would be unable to do so due to `FlxText` not having an `update` function and it being located in `FlxSprite` instead; this is due to a limitation of [hscript-improved](https://github.com/CodenameCrew/hscript-improved).
 > - `flixel.graphics.frames.FlxFrame` can not be extended due to some weird macro issues.
+> - Custom Classes can not extend custom classes.
+> - Custom classes can only have instance variables/functions, not static.
+> - The `private` modifier is not supported.
