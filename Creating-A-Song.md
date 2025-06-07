@@ -36,4 +36,4 @@ The game will search for tracks in the following order: (where `Track` is either
 > `Voices-dad.ogg` and `Voices-bf.ogg` are completely valid and will load for each character.
 
 # Chart files
-
+In your `data` folder make a folder called `song data`
