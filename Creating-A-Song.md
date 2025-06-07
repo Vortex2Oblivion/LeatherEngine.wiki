@@ -6,7 +6,7 @@ This guide will go over:
 
 # Getting Started
 
-In Leather Engine, songs are stored in the `songs` folder,and charts and metadata are stored in the `data/song data` folder, make these folders if you haven't already.
+In Leather Engine, songs are stored in the `songs` folder, and charts and metadata are stored in the `data/song data` folder, make these folders if you haven't already.
 
 > [!NOTE]  
 > Keeping the casing of items consistent with this guide helps ensure that users on all operating systems will be able to play your mod
