@@ -36,4 +36,15 @@ The game will search for tracks in the following order: (where `Track` is either
 > `Voices-dad.ogg` and `Voices-bf.ogg` are completely valid and will load for each character.
 
 # Chart files
-In your `data` folder make a folder called `song data`
+In your `data` folder make a folder called `song data`, the the `song data` folder, make the a folder with your song's name
+
+(inside of the `data` folder)
+![data folder](https://github.com/user-attachments/assets/20189cea-29f1-4577-ade0-4c6f40969227)
+
+
+(inside of the `song data` folder)
+![song data folder](https://github.com/user-attachments/assets/f706176d-6cfa-4a7e-a02d-4de91d4bfd6d)
+
+
+
+
