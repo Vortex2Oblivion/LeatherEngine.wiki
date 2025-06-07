@@ -23,7 +23,7 @@ Inside of the folder for each song, place the audio files for your song. Audio f
 ![showcase of audio files](https://github.com/user-attachments/assets/83511d29-2175-4bfe-9a1f-ed83c5772119)
 
 ### Audio File Suffixes
-Audio files can have different suffixes. Some reasons you may want to do this is having specific audio tracks for different difficulties, or having split vocal tracks per character. For instance; the song file `Voices-hard.ogg` will only load when the difficulty of the current song is `hard`.
+Audio files can have different suffixes. Some reasons you may want to do this is having specific audio tracks for different difficulties, or having split vocal tracks per character. For instance; the song file `Inst-hard.ogg` will only load when the difficulty of the current song is `hard` or `Voices-player.ogg` and `Voices-opponent.ogg` will be a split track for the player and opponent respectfully.
 
 The game will search for tracks in the following order: (where `Track` is either `Voices` or `Inst`)
 * `Track-difficulty-character.ogg`
@@ -31,4 +31,7 @@ The game will search for tracks in the following order: (where `Track` is either
 * `Track.ogg`
 
 
+> [!TIP]  
+> Character name suffixes for audio tracks can support specific character names too (other than just `opponent` and `player`). 
+> `Voices-dad.ogg` and `Voices-bf.ogg` are completely valid and will load for each character.
 
