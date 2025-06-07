@@ -35,3 +35,5 @@ The game will search for tracks in the following order: (where `Track` is either
 > Character name suffixes for audio tracks can support specific character names too (other than just `opponent` and `player`). 
 > `Voices-dad.ogg` and `Voices-bf.ogg` are completely valid and will load for each character.
 
+# Chart files
+
